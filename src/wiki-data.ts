@@ -1,7 +1,7 @@
 /**
  * @file wiki-data.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author Bleckwolf25
  * @license MIT
  *
@@ -11,7 +11,7 @@
  * Houses the static dataset representing all custom Minecraft projects, defining color palettes, typography links, specification lists, tag categorizations, and mapping document structures for the wiki.
  *
  * @since 25/06/2026
- * @updated 04/07/2026
+ * @updated 15/12/2026
  */
 // ---------- IMPORTS
 import { ThemeConfig, Modpack, AppLabels } from './types.ts';
@@ -98,6 +98,9 @@ export const modpacks: Record<string, Modpack> = {
       focus: 'Lightweight & QoL',
     },
     tags: ['Modpack', 'Optimization', 'Client-Side'],
+    downloads: {
+      modrinth: 'https://modrinth.com/modpack/velocita-optimized',
+    },
     pages: structureData['velocita-optimized'],
   },
   'builder-plus-plus': {
@@ -126,6 +129,9 @@ export const modpacks: Record<string, Modpack> = {
       focus: 'Construction & Design',
     },
     tags: ['Modpack', 'Building', 'Optimization'],
+    downloads: {
+      modrinth: 'https://modrinth.com/modpack/builder-plus-plus',
+    },
     pages: structureData['builder-plus-plus'],
   },
   'better-than-pvp': {
@@ -155,6 +161,9 @@ export const modpacks: Record<string, Modpack> = {
       focus: 'PvP & Competitive Play',
     },
     tags: ['Modpack', 'PvP', 'Client-Side', 'Optimization'],
+    downloads: {
+      modrinth: 'https://modrinth.com/modpack/betterthanpvp',
+    },
     pages: structureData['better-than-pvp'],
   },
   'aetas-ferrea': {
@@ -185,6 +194,10 @@ export const modpacks: Record<string, Modpack> = {
       focus: 'Medieval Hardcore Survival',
     },
     tags: ['Modpack', 'Hardcore', 'Multiplayer', 'Quests', 'Survival', 'Challenge'],
+    downloads: {
+      curseforge: 'https://www.curseforge.com/minecraft/modpacks/aetas-ferrea',
+      modrinth: 'https://modrinth.com/modpack/aetas-ferrea',
+    },
     pages: structureData['aetas-ferrea'],
   },
   'mc-vanilla-tweaked': {
@@ -215,6 +228,9 @@ export const modpacks: Record<string, Modpack> = {
     },
     tags: ['Modpack', 'Archive', 'Optimization'],
     isArchived: true,
+    downloads: {
+      modrinth: 'https://modrinth.com/modpack/mc-vanilla-tweaked',
+    },
     pages: structureData['mc-vanilla-tweaked'],
   },
   'aetas-ferrea-lib': {
@@ -222,7 +238,7 @@ export const modpacks: Record<string, Modpack> = {
     type: 'mod',
     title: 'Aetas Ferrea Lib',
     summary:
-      'Hardcore realism core that overhauls Minecraft\'s combat physics, armor weight mechanics, and equipment traits for a brutal medieval survival experience.',
+      "Hardcore realism core that overhauls Minecraft's combat physics, armor weight mechanics, and equipment traits for a brutal medieval survival experience.",
     badge: 'Core',
     fontFamily: '"Cinzel", "Lora", serif',
     fontImport:
@@ -245,14 +261,18 @@ export const modpacks: Record<string, Modpack> = {
       focus: 'Combat, Mechanics & Progression Realism',
     },
     tags: ['Mod', 'Core', 'Realism', 'Combat'],
+    downloads: {
+      curseforge: 'https://www.curseforge.com/minecraft/mc-mods/aetas-ferrea-lib',
+      modrinth: 'https://modrinth.com/mod/aetas-ferrea-lib',
+    },
     pages: structureData['aetas-ferrea-lib'],
   },
   'aetas-ferrea-farmers-delight': {
     id: 'aetas-ferrea-farmers-delight',
     type: 'resource-pack',
-    title: 'Aetas Ferrea - Farmer\'s Delight Integration',
+    title: "Aetas Ferrea - Farmer's Delight Integration",
     summary:
-      'An realistic texture pack similiar to patrix 32x, changing Farmer\'s Delight, used in Aetas Ferrea Modpack.',
+      "An realistic texture pack similiar to patrix 32x, changing Farmer's Delight, used in Aetas Ferrea Modpack.",
     fontFamily: '"Cinzel", "Lora", serif',
     fontImport:
       'https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,500;1,400&display=swap',
@@ -271,9 +291,12 @@ export const modpacks: Record<string, Modpack> = {
       mcVersions: ['1.20.1'],
       resolution: '32x',
       performance: 'Quality Visuals with Moderate Optimization',
-      focus: 'Farmer\'s Delight Aesthetics',
+      focus: "Farmer's Delight Aesthetics",
     },
     tags: ['Resource Pack', '32x', 'PBR', 'Realistic'],
+    downloads: {
+      modrinth: 'https://modrinth.com/resourcepack/aetas-ferrea-farmers-delight-integration',
+    },
     pages: structureData['aetas-ferrea-farmers-delight'],
   },
   'aetas-ferrea-spartan': {
@@ -303,6 +326,11 @@ export const modpacks: Record<string, Modpack> = {
       focus: 'Spartan Weaponry Aesthetics',
     },
     tags: ['Resource Pack', '32x', 'PBR', 'Realistic'],
+    downloads: {
+      curseforge:
+        'https://www.curseforge.com/minecraft/texture-packs/aetas-ferrea-spartan-integration',
+      modrinth: 'https://modrinth.com/resourcepack/aetas-ferrea-spartan-integration',
+    },
     pages: structureData['aetas-ferrea-spartan'],
   },
   'aetas-ferrea-extras': {
@@ -332,6 +360,11 @@ export const modpacks: Record<string, Modpack> = {
       focus: 'Utility & Decorative Mods Aesthetics',
     },
     tags: ['Resource Pack', '32x', 'PBR', 'Realistic'],
+    downloads: {
+      curseforge:
+        'https://www.curseforge.com/minecraft/texture-packs/aetas-ferrea-extras-integration',
+      modrinth: 'https://modrinth.com/resourcepack/aetas-ferrea-extras',
+    },
     pages: structureData['aetas-ferrea-extras'],
   },
   'aetas-ferrea-minecolonies': {
@@ -361,6 +394,11 @@ export const modpacks: Record<string, Modpack> = {
       focus: 'MineColonies & Structurize Aesthetics',
     },
     tags: ['Resource Pack', '32x', 'PBR', 'Realistic'],
+    downloads: {
+      curseforge:
+        'https://www.curseforge.com/minecraft/texture-packs/aetas-ferrea-minecolonies-integration',
+      modrinth: 'https://modrinth.com/resourcepack/aetas-ferrea-minecolonies-integration',
+    },
     pages: structureData['aetas-ferrea-minecolonies'],
   },
 };

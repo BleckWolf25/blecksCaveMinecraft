@@ -88,7 +88,8 @@ describe('Modular UI Component Suite', () => {
     });
 
     it('should not render download links when no platform is configured', () => {
-      const pack = modpacks['velocita-optimized']!;
+      // Strip the downloads property to simulate a project without platform links
+      const { downloads: _omitted, ...pack } = modpacks['velocita-optimized']!;
       const card = Card({ pack, onClick: vi.fn() });
 
       expect(card.querySelector('.card-downloads')).toBeNull();
