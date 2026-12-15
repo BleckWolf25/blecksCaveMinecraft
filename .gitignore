@@ -29,3 +29,6 @@ coverage
 # Playwright artifacts
 playwright-report
 test-results
+
+# direnv
+.direnv/
