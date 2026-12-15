@@ -1,14 +1,14 @@
 /**
  * @file Card.ts
  *
- * @version 1.1.0
+ * @version 1.1.1
  * @author Bleckwolf25
  * @license MIT
  *
  * @summary Modular reusable interactive card component for projects.
  *
  * @description
- * Renders interactive project preview cards for modpacks, mods, resource packs, and shaders, incorporating custom dynamic HSL glowing borders, pack-specific SVG icons, category badges, optional CurseForge and Modrinth download links, archive tags, and accessibility hooks for keyboard navigation.
+ * Renders interactive project preview cards for modpacks, mods, resource packs, and shaders, incorporating custom dynamic HSL glowing borders, pack-specific SVG icons, category badges, archive tags, and accessibility hooks for keyboard navigation.
  *
  * @since 25/06/2026
  * @updated 15/12/2026
@@ -87,28 +87,6 @@ export function Card(props: CardProps): HTMLElement {
     footerTag += ` • ${props.pack.specs.loaders?.[0] ?? 'Modpack'}`;
   }
 
-  // ---------- DOWNLOAD LINK RESOLUTION (collect optional platform distribution URLs)
-  const DOWNLOAD_PLATFORMS = [
-    { key: 'curseforge', label: 'CurseForge' },
-    { key: 'modrinth', label: 'Modrinth' },
-  ] as const;
-
-  const downloadButtons = DOWNLOAD_PLATFORMS.filter(
-    (platform) => props.pack.downloads?.[platform.key]
-  )
-    .map(
-      (platform) => `
-      <a class="card-download-btn" href="${props.pack.downloads?.[platform.key]}" target="_blank" rel="noopener noreferrer" aria-label="Download ${props.pack.title} from ${platform.label}">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        ${platform.label}
-      </a>`
-    )
-    .join('');
-
-  const downloadsHtml = downloadButtons
-    ? `<div class="card-downloads">${downloadButtons}</div>`
-    : '';
-
   // ---------- DOM ASSEMBLY (inject badges, headings, summary, and action arrow)
   card.innerHTML = `
     ${
@@ -127,7 +105,6 @@ export function Card(props: CardProps): HTMLElement {
     </div>
     <div class="card-footer">
       ${props.isFeatured ? '<div></div>' : `<span class="card-tag">${footerTag}</span>`}
-      ${downloadsHtml}
       <div class="card-arrow">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </div>
@@ -144,20 +121,8 @@ export function Card(props: CardProps): HTMLElement {
 
   card.addEventListener('click', triggerClick);
 
-  // Keep download link clicks from bubbling into the card's wiki navigation
-  card.querySelectorAll<HTMLAnchorElement>('.card-download-btn').forEach((link) => {
-    link.addEventListener('click', (e: MouseEvent) => {
-      e.stopPropagation();
-      playClickSound();
-    });
-  });
-
   // Allow keyboard activation via Enter or Space key press
   card.addEventListener('keydown', (e: KeyboardEvent) => {
-    // Let download links handle their own keyboard activation
-    if (e.target instanceof Element && e.target.closest('.card-download-btn')) {
-      return;
-    }
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       triggerClick();

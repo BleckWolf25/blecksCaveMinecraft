@@ -1,16 +1,16 @@
 /*
  * @file _ui-card.scss
  *
- * @version 1.1.0
+ * @version 1.0.0
  * @author Bleckwolf25
  * @license MIT
  *
- * @summary Project preview cards, interactive hover states, badges, download links, and featured hero card styles.
+ * @summary Project preview cards, interactive hover states, badges, and featured hero card styles.
  *
  * @description:
  * - Styles standard project catalog grid cards with dynamic HSL glow borders.
  * - Formats interactive hover transitions, card icons, headings, and action arrows.
- * - Establishes category tags, archive labels, status badge overlays, and download platform buttons.
+ * - Establishes category tags, archive labels, and status badge overlays.
  * - Configures expanded layout styling for the spotlight featured hero project.
  * - Controls responsive grid card adaptation across mobile and tablet viewports.
  *
@@ -210,38 +210,6 @@
   letter-spacing: 1px;
   color: hsl(var(--card-primary));
   font-weight: 600;
-}
-
-/* ---------- CARD DOWNLOAD PLATFORM BUTTONS ---------- */
-.card-downloads {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-.card-download-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 6px 10px;
-  border: 2px solid hsl(var(--card-primary));
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-
-  &:hover {
-    background: hsl(var(--card-primary));
-    color: #000;
-  }
-
-  &:focus-visible {
-    outline: 2px solid hsl(var(--card-primary));
-    outline-offset: 4px;
-  }
 }
 
 .card-arrow {

@@ -1,7 +1,7 @@
 /*
  * @file _wiki-view.scss
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author Bleckwolf25
  * @license MIT
  *
@@ -14,7 +14,7 @@
  * - Configures interactive live markdown editor panel and preview split-view.
  *
  * @since 02/06/2026
- * @updated 05/07/2026
+ * @updated 15/12/2026
  */
 /* ---------- MODULE DEPENDENCIES ---------- */
 @use '../abstracts/variables' as *;
@@ -330,6 +330,46 @@
     color: hsl(var(--primary-text));
     border: 1px solid hsla(var(--border), 0.4);
     font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* ---------- DOWNLOAD PLATFORM BUTTONS ---------- */
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35em 0.8em;
+  border: 1px solid hsla(var(--border), 0.4);
+  border-radius: 5px;
+  background: hsla(var(--surface), 0.6);
+  color: hsl(var(--primary-text));
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition:
+    border-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+    color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  &.download-btn--curseforge:hover {
+    border-color: #f16436;
+    color: #f16436;
+  }
+
+  &.download-btn--modrinth:hover {
+    border-color: #00af5c;
+    color: #00af5c;
+  }
+
+  &:focus-visible {
+    outline: 2px solid hsl(var(--primary));
+    outline-offset: 2px;
   }
 }
 

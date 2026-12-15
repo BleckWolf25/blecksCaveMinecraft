@@ -1,14 +1,14 @@
 /**
  * @file components.test.ts
  *
- * @version 1.1.0
+ * @version 1.2.0
  * @author Bleckwolf25
  * @license MIT
  *
  * @summary Unit test suite for modular UI components and filter utilities.
  *
  * @description
- * Verifies the functional behavior, DOM rendering, style class application, optional download platform links, keyboard accessibility, and state filtering capabilities of reusable UI components including Button, Card, Alert, Modal, and the portal FilterSystem.
+ * Verifies the functional behavior, DOM rendering, style class application, optional download platform links, keyboard accessibility, and state filtering capabilities of reusable UI components including Button, Card, Alert, Modal, WikiSpecsPanel, and the portal FilterSystem.
  *
  * @since 25/06/2026
  * @updated 15/12/2026
@@ -21,6 +21,7 @@ import { Alert } from '../src/components/ui/Alert.ts';
 import { Modal } from '../src/components/ui/Modal.ts';
 import { modpacks } from '../src/wiki-data.ts';
 import { initFilterSystem } from '../src/utils/filterSystem.ts';
+import { WikiSpecsPanel } from '../src/components/wc/WikiSpecsPanel.ts';
 
 // ---------- TEST SUITE: MODULAR UI COMPONENT SUITE
 describe('Modular UI Component Suite', () => {
@@ -87,46 +88,49 @@ describe('Modular UI Component Suite', () => {
       expect(card.querySelector('.card-tag')?.textContent).toContain('32x');
     });
 
-    it('should not render download links when no platform is configured', () => {
-      // Strip the downloads property to simulate a project without platform links
-      const { downloads: _omitted, ...pack } = modpacks['velocita-optimized']!;
+    it('should not render download links in portal cards', () => {
+      const pack = modpacks['aetas-ferrea']!;
       const card = Card({ pack, onClick: vi.fn() });
 
       expect(card.querySelector('.card-downloads')).toBeNull();
       expect(card.querySelector('.card-download-btn')).toBeNull();
     });
+  });
 
-    it('should render curseforge and modrinth download links when configured', () => {
-      const pack = {
-        ...modpacks['velocita-optimized']!,
-        downloads: {
-          curseforge: 'https://www.curseforge.com/minecraft/modpacks/test-pack',
-          modrinth: 'https://modrinth.com/modpack/test-pack',
-        },
-      };
-      const card = Card({ pack, onClick: vi.fn() });
+  // ---------- SUITE: WIKI SPECS PANEL
+  describe('WikiSpecsPanel Component', () => {
+    it('should render download links after the primary focus specification when configured', () => {
+      const panel = new WikiSpecsPanel();
+      panel.setPack(modpacks['aetas-ferrea']!);
+      document.body.appendChild(panel);
 
-      const links = card.querySelectorAll<HTMLAnchorElement>('.card-download-btn');
+      const items = panel.querySelectorAll('.specs-item');
+      const lastItem = items[items.length - 1]!;
+      expect(lastItem.classList.contains('specs-item--downloads')).toBe(true);
+      expect(lastItem.querySelector('.specs-label')?.textContent).toBe('Download');
+
+      const links = panel.querySelectorAll<HTMLAnchorElement>('.download-btn');
       expect(links).toHaveLength(2);
       expect(links[0]?.getAttribute('href')).toBe(
-        'https://www.curseforge.com/minecraft/modpacks/test-pack'
+        'https://www.curseforge.com/minecraft/modpacks/aetas-ferrea'
       );
-      expect(links[1]?.getAttribute('href')).toBe('https://modrinth.com/modpack/test-pack');
+      expect(links[1]?.getAttribute('href')).toBe('https://modrinth.com/modpack/aetas-ferrea');
       expect(links[0]?.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(links[0]?.querySelector('svg')).not.toBeNull();
+      expect(links[1]?.querySelector('svg')).not.toBeNull();
+
+      panel.remove();
     });
 
-    it('should not trigger card navigation when a download link is clicked', () => {
-      const pack = {
-        ...modpacks['velocita-optimized']!,
-        downloads: { modrinth: 'https://modrinth.com/modpack/test-pack' },
-      };
-      const callback = vi.fn();
-      const card = Card({ pack, onClick: callback });
+    it('should not render download links when no platform is configured', () => {
+      const { downloads: _omitted, ...pack } = modpacks['velocita-optimized']!;
+      const panel = new WikiSpecsPanel();
+      panel.setPack(pack);
+      document.body.appendChild(panel);
 
-      const link = card.querySelector<HTMLAnchorElement>('.card-download-btn')!;
-      link.click();
+      expect(panel.querySelector('.specs-item--downloads')).toBeNull();
 
-      expect(callback).not.toHaveBeenCalled();
+      panel.remove();
     });
   });
 
