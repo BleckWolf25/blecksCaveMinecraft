@@ -29,16 +29,17 @@ test.describe('Portal Page', () => {
   test('should display modpack cards', async ({ page }) => {
     await page.goto('/');
 
-    // Check that modpack cards are rendered (11 total - 1 featured = 10 in grid)
-    const cards = page.locator('.modpack-card');
-    await expect(cards).toHaveCount(10);
+    // Check visible modpack cards: 8 grid cards + 1 featured hero
+    // (featured duplicate and archived pack stay hidden in DOM)
+    const cards = page.locator('.modpack-card:not(.hidden)');
+    await expect(cards).toHaveCount(9);
   });
 
   test('should navigate to modpack wiki on card click', async ({ page }) => {
     await page.goto('/');
 
-    // Click on velocita-optimized card (from the grid, not featured)
-    const card = page.locator('[data-pack-id="velocita-optimized"]').nth(1);
+    // Click on velocita-optimized card (velocita is not featured, so only one card matches)
+    const card = page.locator('[data-pack-id="velocita-optimized"]').first();
     await card.click();
 
     // Should navigate to modpack page
@@ -53,9 +54,7 @@ test.describe('Portal Page', () => {
 
     // Check for filter groups (Loader, Resolution, MC Version)
     const filterLabels = page.locator('.filter-group-label');
-    await expect(filterLabels).toContainText('Loader');
-    await expect(filterLabels).toContainText('Resolution');
-    await expect(filterLabels).toContainText('MC Version');
+    await expect(filterLabels).toContainText(['Loader', 'Resolution', 'MC Version']);
   });
 
   test('should filter by category tab', async ({ page }) => {
@@ -130,30 +129,30 @@ test.describe('Theme System', () => {
 
     // Wait for navigation to complete
     await page.waitForURL('**/velocita-optimized/overview');
-    await page.waitForTimeout(500); // Allow theme transition to complete
 
-    // Check theme changed
-    const newBody = await page.locator('body').getAttribute('data-theme');
-    expect(newBody).toBe('velocita-optimized');
+    // Check theme changed (view transitions apply the theme asynchronously)
+    await expect(page.locator('body')).toHaveAttribute('data-theme', 'velocita-optimized');
   });
 
   test('should reset theme when returning to portal', async ({ page }) => {
-    await page.goto('/velocita-optimized/overview');
+    // Start at the portal so browser history has a page to go back to
+    await page.goto('/');
+    await expect(page.locator('body')).toHaveAttribute('data-theme', 'portal');
 
-    // Initial theme should be modpack-specific
-    const initialBody = await page.locator('body').getAttribute('data-theme');
-    expect(initialBody).toBe('velocita-optimized');
+    // Navigate to modpack via card click
+    const card = page.locator('[data-pack-id="velocita-optimized"]').first();
+    await card.click();
+    await page.waitForURL('**/velocita-optimized/overview');
+    await expect(page.locator('body')).toHaveAttribute('data-theme', 'velocita-optimized');
 
     // Navigate back to portal using back button
     await page.goBack();
 
     // Wait for navigation to complete
-    await page.waitForURL('/');
-    await page.waitForTimeout(500); // Allow theme transition to complete
+    await page.waitForURL((url) => new URL(url).pathname === '/');
 
-    // Check theme reset to portal
-    const body = await page.locator('body').getAttribute('data-theme');
-    expect(body).toBe('portal');
+    // Check theme reset to portal (view transitions apply the theme asynchronously)
+    await expect(page.locator('body')).toHaveAttribute('data-theme', 'portal');
   });
 });
 
