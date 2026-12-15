@@ -1,7 +1,7 @@
 /**
  * @file portal.spec.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author Bleckwolf25
  * @license MIT
  *
@@ -11,7 +11,7 @@
  * Verifies end-to-end browser workflows across the primary application views, testing portal page rendering, project card navigation, category filtering, responsive sidebar toggling, search dialog interactions, and theme switcher behavior.
  *
  * @since 01/07/2026
- * @updated 06/07/2026
+ * @updated 15/12/2026
  */
 // ---------- IMPORTS
 import { test, expect } from '@playwright/test';
