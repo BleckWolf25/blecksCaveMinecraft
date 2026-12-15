@@ -1,7 +1,7 @@
 /**
  * @file vite.config.ts
  *
- * @version 1.0.0
+ * @version 1.0.1
  * @author Bleckwolf25
  * @license MIT
  *
@@ -11,7 +11,7 @@
  * Configures the Vite bundler and development server, setting up custom backend middleware for live wiki editing in development builds, body parsing for API requests, path traversal sanitization, and hot module replacement filtering.
  *
  * @since 25/06/2026
- * @updated 05/07/2026
+ * @updated 15/12/2026
  */
 // ---------- IMPORTS
 import { defineConfig, Plugin, ViteDevServer, Connect } from 'vite';
@@ -30,7 +30,7 @@ function wikiEditorPlugin(): Plugin {
       }
 
       // Whitelist of allowed directories for file operations
-      const ALLOWED_BASE_DIR = path.resolve(__dirname, 'src/content');
+      const ALLOWED_BASE_DIR = path.resolve(import.meta.dirname, 'src/content');
       const ALLOWED_FILES = ['structure.json'];
 
       // Validate that a path is within allowed directories
