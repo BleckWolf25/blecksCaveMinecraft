@@ -1,17 +1,17 @@
 /**
  * @file types.ts
  *
- * @version 1.0.0
+ * @version 1.1.0
  * @author Bleckwolf25
  * @license MIT
  *
  * @summary Global type definitions and data structures.
  *
  * @description
- * Defines shared interfaces and type aliases for application theming, project metadata, specification tables, wiki document formatting, and lifecycle cleanup callbacks.
+ * Defines shared interfaces and type aliases for application theming, project metadata, specification tables, optional distribution platform links, wiki document formatting, and lifecycle cleanup callbacks.
  *
  * @since 25/06/2026
- * @updated 04/07/2026
+ * @updated 15/12/2026
  */
 // ---------- THEME TYPE DEFINITIONS
 export interface ThemeColors {
@@ -61,6 +61,16 @@ export interface ModpackSpecs {
 
 export type ProjectSpecs = ModpackSpecs;
 
+// ---------- PROJECT DISTRIBUTION TYPE DEFINITIONS
+
+/**
+ * Represents optional external download platform links for a project.
+ */
+export interface ProjectDownloads {
+  curseforge?: string;
+  modrinth?: string;
+}
+
 // ---------- WIKI CONTENT TYPE DEFINITIONS
 export interface WikiPage {
   title: string;
@@ -80,6 +90,7 @@ export interface Modpack {
   colors: ThemeColors;
   specs: ModpackSpecs;
   tags: string[];
+  downloads?: ProjectDownloads;
   pages: Record<string, WikiPage>;
   isArchived?: boolean;
 }
