@@ -19,8 +19,8 @@ This is the official documentation website for Bleck's Cave Minecraft projects, 
 
 ### Prerequisites
 
-- **Node.js** 20 or higher
-- **pnpm** 11.9.0 or higher
+- **Node.js** 24 or higher
+- **pnpm** 9 or higher
 
 ### Installation
 
@@ -41,6 +41,20 @@ This is the official documentation website for Bleck's Cave Minecraft projects, 
    ```
 
 4. Open your browser to `http://localhost:5173`
+
+### NixOS (or Nix anywhere)
+
+Skip manual prerequisites entirely: the `flake.nix` pins the exact Node.js and
+pnpm toolchain from CI.
+
+```bash
+nix develop
+```
+
+With [direnv](https://direnv.net/) + `nix-direnv`, the environment loads
+automatically when you `cd` into the repository (a one-time `direnv allow` is
+required). `flake.lock` pins the nixpkgs revision; update it deliberately with
+`nix flake update` and commit the result.
 
 ## 📝 Available Scripts
 
